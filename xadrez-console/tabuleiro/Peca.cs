@@ -19,6 +19,12 @@ namespace tabuleiro
         {
             QuantidadeMovimentos++;
         }
+
+        public void decrementarQtdMovimentos()
+        {
+            QuantidadeMovimentos--;
+        }
+
         public bool existeMovimentosPossiveis()
         {
             bool[,] mat = movimentosPossiveis();
