@@ -13,6 +13,7 @@ namespace xadez
         private HashSet<Peca> pecas;
         private HashSet<Peca> capturadas;
         public bool xeque { get; private set; }
+        public Peca vulneravelEnPassant { get; private set; }
 
         public PartidaDeXadrez()
         {
@@ -21,6 +22,7 @@ namespace xadez
             jogadorAtual = Cor.Brancas;
             terminada = false;
             pecas = new HashSet<Peca>();
+            vulneravelEnPassant = null;
             capturadas = new HashSet<Peca>();   
             colocarPecas();
         }
@@ -54,6 +56,25 @@ namespace xadez
                 T.incrementarQtdMovimentos();
                 tab.colocarPeca(T, destinoT);
             }
+
+            // #JogadaEspecial En Passant
+            if (p is Peao)
+            {
+                if (origem.Coluna != destino.Coluna && pecaCapturada == null)
+                {
+                    Posicao posP;
+                    if (p.Cor == Cor.Brancas)
+                    {
+                        posP = new Posicao(destino.Linha + 1, destino.Coluna);
+                    }
+                    else
+                    {
+                        posP = new Posicao(destino.Linha - 1, destino.Coluna);
+                    }
+                    pecaCapturada = tab.retirarPeca(posP);
+                    capturadas.Add(pecaCapturada);
+                }
+            }
             return pecaCapturada;
         }
 
@@ -85,6 +106,25 @@ namespace xadez
                 T.decrementarQtdMovimentos();
                 tab.colocarPeca(T, origemT);
             }
+
+            // #JogadaEspecial En Passant
+            if (p is Peao)
+            {
+                if (origem.Coluna != destino.Coluna && pecaCapturada == vulneravelEnPassant)
+                {
+                    Peca peao = tab.retirarPeca(destino);
+                    Posicao posP;
+                    if (p.Cor == Cor.Brancas)
+                    {
+                        posP = new Posicao(3, destino.Coluna);
+                    }
+                    else
+                    {
+                        posP = new Posicao(4, destino.Coluna);
+                    }
+                    tab.colocarPeca(peao, posP);
+                }
+            }
         }
 
         public void realizaJogada(Posicao origem, Posicao destino)
@@ -113,6 +153,17 @@ namespace xadez
             {
                 turno++;
                 mudaJogador();
+            }
+
+            Peca p = tab.peca(destino);
+
+            // #JogadaEspecial En Passant
+            if (p is Peao && (destino.Linha == origem.Linha - 2 || destino.Linha == origem.Linha + 2))
+            {
+                vulneravelEnPassant = p;
+            }
+            else {
+                vulneravelEnPassant = null;
             }
         }
 
@@ -232,14 +283,14 @@ namespace xadez
             colocarNovaPeca('f', 1, new Bispo(Cor.Brancas, tab));
             colocarNovaPeca('g', 1, new Cavalo(Cor.Brancas, tab));
             colocarNovaPeca('h', 1, new Torre(Cor.Brancas, tab));
-            colocarNovaPeca('a', 2, new Peao(Cor.Brancas, tab));
-            colocarNovaPeca('b', 2, new Peao(Cor.Brancas, tab));
-            colocarNovaPeca('c', 2, new Peao(Cor.Brancas, tab));
-            colocarNovaPeca('d', 2, new Peao(Cor.Brancas, tab));
-            colocarNovaPeca('e', 2, new Peao(Cor.Brancas, tab));
-            colocarNovaPeca('f', 2, new Peao(Cor.Brancas, tab));
-            colocarNovaPeca('g', 2, new Peao(Cor.Brancas, tab));
-            colocarNovaPeca('h', 2, new Peao(Cor.Brancas, tab));
+            colocarNovaPeca('a', 2, new Peao(Cor.Brancas, tab, this));
+            colocarNovaPeca('b', 2, new Peao(Cor.Brancas, tab, this));
+            colocarNovaPeca('c', 2, new Peao(Cor.Brancas, tab, this));
+            colocarNovaPeca('d', 2, new Peao(Cor.Brancas, tab, this));
+            colocarNovaPeca('e', 2, new Peao(Cor.Brancas, tab, this));
+            colocarNovaPeca('f', 2, new Peao(Cor.Brancas, tab, this));
+            colocarNovaPeca('g', 2, new Peao(Cor.Brancas, tab, this));
+            colocarNovaPeca('h', 2, new Peao(Cor.Brancas, tab, this));
 
 
             colocarNovaPeca('a', 8, new Torre(Cor.Pretas, tab));
@@ -250,14 +301,14 @@ namespace xadez
             colocarNovaPeca('g', 8, new Bispo(Cor.Pretas, tab));
             colocarNovaPeca('f', 8, new Cavalo(Cor.Pretas, tab));
             colocarNovaPeca('h', 8, new Torre(Cor.Pretas, tab));
-            colocarNovaPeca('a', 7, new Peao(Cor.Pretas, tab));
-            colocarNovaPeca('b', 7, new Peao(Cor.Pretas, tab));
-            colocarNovaPeca('c', 7, new Peao(Cor.Pretas, tab));
-            colocarNovaPeca('d', 7, new Peao(Cor.Pretas, tab));
-            colocarNovaPeca('e', 7, new Peao(Cor.Pretas, tab));
-            colocarNovaPeca('f', 7, new Peao(Cor.Pretas, tab));
-            colocarNovaPeca('g', 7, new Peao(Cor.Pretas, tab));
-            colocarNovaPeca('h', 7, new Peao(Cor.Pretas, tab));
+            colocarNovaPeca('a', 7, new Peao(Cor.Pretas, tab, this));
+            colocarNovaPeca('b', 7, new Peao(Cor.Pretas, tab, this));
+            colocarNovaPeca('c', 7, new Peao(Cor.Pretas, tab, this));
+            colocarNovaPeca('d', 7, new Peao(Cor.Pretas, tab, this));
+            colocarNovaPeca('e', 7, new Peao(Cor.Pretas, tab, this));
+            colocarNovaPeca('f', 7, new Peao(Cor.Pretas, tab, this));
+            colocarNovaPeca('g', 7, new Peao(Cor.Pretas, tab, this));
+            colocarNovaPeca('h', 7, new Peao(Cor.Pretas, tab, this));
         }
 
         public bool testeXequemate(Cor cor)
