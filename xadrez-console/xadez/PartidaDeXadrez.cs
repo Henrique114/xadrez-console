@@ -35,6 +35,25 @@ namespace xadez
             {
                 capturadas.Add(pecaCapturada);
             }
+
+            // #JogadaEspecial Roque pequeno
+            if (p is Rei && destino.Coluna == origem.Coluna + 2)
+            {
+                Posicao origemT = new Posicao(origem.Linha, origem.Coluna + 3);
+                Posicao destinoT = new Posicao(origem.Linha, origem.Coluna + 1);
+                Peca T = tab.retirarPeca(origemT);
+                T.incrementarQtdMovimentos();
+                tab.colocarPeca(T, destinoT);
+            }
+            // #JogadaEspecial Roque grande
+            if (p is Rei && destino.Coluna == origem.Coluna - 2)
+            {
+                Posicao origemT = new Posicao(origem.Linha, origem.Coluna - 4);
+                Posicao destinoT = new Posicao(origem.Linha, origem.Coluna - 1);
+                Peca T = tab.retirarPeca(origemT);
+                T.incrementarQtdMovimentos();
+                tab.colocarPeca(T, destinoT);
+            }
             return pecaCapturada;
         }
 
@@ -48,6 +67,24 @@ namespace xadez
                 capturadas.Remove(pecaCapturada);
             }
             tab.colocarPeca(p, origem);
+            // #JogadaEspecial Roque pequeno
+            if (p is Rei && destino.Coluna == origem.Coluna + 2)
+            {
+                Posicao origemT = new Posicao(origem.Linha, origem.Coluna + 3);
+                Posicao destinoT = new Posicao(origem.Linha, origem.Coluna + 1);
+                Peca T = tab.retirarPeca(destinoT);
+                T.decrementarQtdMovimentos();
+                tab.colocarPeca(T, origemT);
+            }
+            // #JogadaEspecial Roque grande
+            if (p is Rei && destino.Coluna == origem.Coluna - 2)
+            {
+                Posicao origemT = new Posicao(origem.Linha, origem.Coluna - 4);
+                Posicao destinoT = new Posicao(origem.Linha, origem.Coluna - 1);
+                Peca T = tab.retirarPeca(destinoT);
+                T.decrementarQtdMovimentos();
+                tab.colocarPeca(T, origemT);
+            }
         }
 
         public void realizaJogada(Posicao origem, Posicao destino)
@@ -188,12 +225,12 @@ namespace xadez
         private void colocarPecas()
         {
             colocarNovaPeca('a', 1, new Torre(Cor.Brancas, tab));
-            colocarNovaPeca('b', 1, new Bispo(Cor.Brancas, tab));
-            colocarNovaPeca('c', 1, new Cavalo(Cor.Brancas, tab));
-            colocarNovaPeca('d', 1, new Dama(Cor.Brancas, tab));
-            colocarNovaPeca('e', 1, new Rei(Cor.Brancas, tab));
-            colocarNovaPeca('f', 1, new Cavalo(Cor.Brancas, tab));
-            colocarNovaPeca('g', 1, new Bispo(Cor.Brancas, tab));
+            //colocarNovaPeca('b', 1, new Cavalo(Cor.Brancas, tab));
+            //colocarNovaPeca('c', 1, new Bispo(Cor.Brancas, tab));
+            //colocarNovaPeca('d', 1, new Dama(Cor.Brancas, tab));
+            colocarNovaPeca('e', 1, new Rei(Cor.Brancas, tab, this));
+            colocarNovaPeca('f', 1, new Bispo(Cor.Brancas, tab));
+            colocarNovaPeca('g', 1, new Cavalo(Cor.Brancas, tab));
             colocarNovaPeca('h', 1, new Torre(Cor.Brancas, tab));
             colocarNovaPeca('a', 2, new Peao(Cor.Brancas, tab));
             colocarNovaPeca('b', 2, new Peao(Cor.Brancas, tab));
@@ -206,12 +243,12 @@ namespace xadez
 
 
             colocarNovaPeca('a', 8, new Torre(Cor.Pretas, tab));
-            colocarNovaPeca('b', 8, new Bispo(Cor.Pretas, tab));
             colocarNovaPeca('c', 8, new Cavalo(Cor.Pretas, tab));
+            colocarNovaPeca('b', 8, new Bispo(Cor.Pretas, tab));
             colocarNovaPeca('d', 8, new Dama(Cor.Pretas, tab));
-            colocarNovaPeca('e', 8, new Rei(Cor.Pretas, tab));
-            colocarNovaPeca('f', 8, new Cavalo(Cor.Pretas, tab));
+            colocarNovaPeca('e', 8, new Rei(Cor.Pretas, tab, this));
             colocarNovaPeca('g', 8, new Bispo(Cor.Pretas, tab));
+            colocarNovaPeca('f', 8, new Cavalo(Cor.Pretas, tab));
             colocarNovaPeca('h', 8, new Torre(Cor.Pretas, tab));
             colocarNovaPeca('a', 7, new Peao(Cor.Pretas, tab));
             colocarNovaPeca('b', 7, new Peao(Cor.Pretas, tab));
